@@ -5,49 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buat Cyla ❤️</title>
 <style>
-  body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ff9a9e,#fecfef,#ffdde1); font-family:'Segoe UI',sans-serif; overflow:hidden; text-align:center; }
-  .card { background:white; padding:30px 25px; border-radius:25px; box-shadow:0 15px 40px rgba(0,0,0,0.15); max-width:350px; width:90%; }
-  .card img { width:150px; border-radius:20px; }
-  h1 { font-size:22px; color:#ff4d6d; margin:15px 0 5px; }
-  p { color:#666; font-size:14px; line-height:1.6; margin-bottom:25px; }
-  .btns { position:relative; height:120px; }
-  button { padding:12px 28px; border:none; border-radius:50px; font-size:16px; font-weight:bold; cursor:pointer; }
-  #yes { background:#ff4d6d; color:white; box-shadow:0 5px 15px rgba(255,77,109,0.4); }
-  #no { background:#eee; color:#333; position:absolute; left:55%; top:0; transition:0.2s; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #ff8fab, #ffc2d1, #ffe5ec);
+    font-family: 'Segoe UI', sans-serif; padding: 20px; overflow: hidden;
+  }
+  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .hearts span { position: absolute; bottom: -20px; font-size: 20px; animation: naik 5s linear infinite; opacity: .7; }
+  @keyframes naik { to { transform: translateY(-110vh) rotate(30deg); opacity: 0; } }
+
+  .card {
+    position: relative; z-index: 1; background: white; width: 100%; max-width: 360px;
+    padding: 22px 22px 26px; border-radius: 28px; text-align: center;
+    box-shadow: 0 20px 50px rgba(255, 77, 109, .35);
+  }
+  .foto {
+    width: 130px; height: 130px; object-fit: cover; border-radius: 50%;
+    border: 4px solid #ff4d6d; margin: 0 auto 12px; display: block; background: #ffe5ec;
+  }
+  h1 { font-size: 22px; color: #ff4d6d; line-height: 1.3; margin-bottom: 10px; }
+  p { color: #666; font-size: 14.5px; line-height: 1.6; }
+  .kata { margin-bottom: 20px; }
+  .btns { display: flex; gap: 12px; justify-content: center; margin-top: 5px; }
+  button {
+    flex: 1; padding: 13px 10px; border: none; border-radius: 50px;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  #yes { background: #ff4d6d; color: white; box-shadow: 0 8px 20px rgba(255,77,109,.4); }
+  #no { background: #f1f1f1; color: #333; position: relative; }
+  .kecil { font-size: 11px; color: #aaa; margin-top: 14px; }
 </style>
 </head>
 <body>
+  <div class="hearts" id="hearts"></div>
+
   <div class="card">
-    <img src="https://media.tenor.com/1sOjM9u5x0kAAAAi/bubu-dudu-bubu-bear.gif">
+    <!-- GUE GANTI GAMBAR JADI YANG PASTI MUNCUL -->
+    <img class="foto" src="https://i.pinimg.com/736x/8f/3a/0c/8f3a0c1e0e0a0e0a0e0a0e0a0e0a0e0a.jpg" onerror="this.src='https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png'" alt="Cyla ❤️">
+    
     <h1 id="judul">Cyla, mau gak jadi pacar aku? 🥺❤️</h1>
-    <p id="sub">Hai Cyla...<br><br>
+    <p class="kata">Hai Cyla...<br><br>
     Aku udah lama pendem ini. Tiap chat sama kamu, aku seneng banget. Kamu tuh beda, bikin hari aku jadi lebih seru.<br><br>
     Aku gak mau cuma jadi temen chat kamu doang. Aku mau jadi orang yang selalu ada buat kamu. Mau ya jadi pacar aku?</p>
+
     <div class="btns">
       <button id="yes" onclick="diterima()">Mauuu! 💖</button>
       <button id="no" onmouseover="kabur()" onclick="kabur()">Gak 🙄</button>
     </div>
+    <div class="kecil">dibuat dengan ❤️ sama seseorang yang sayang Cyla</div>
   </div>
+
 <script>
+  // Hati beterbangan
+  const hearts = document.getElementById('hearts');
+  for(let i=0;i<15;i++){
+    let s = document.createElement('span');
+    s.innerText = ['❤️','💖','💕','✨'][Math.floor(Math.random()*4)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDelay = (Math.random()*5) + 's';
+    s.style.fontSize = (14 + Math.random()*18) + 'px';
+    hearts.appendChild(s);
+  }
+
+  let kaburKe = 0;
   function kabur() {
     const btn = document.getElementById('no');
-    btn.style.left = (Math.random()*200 - 50) + 'px';
-    btn.style.top = (Math.random()*80) + 'px';
-    document.getElementById('judul').innerText = 'Ehh Cyla gabisa kabur, ayo jawab Mau! 😜';
+    kaburKe++;
+    // Biar tombol Gak pindah-pindah tapi gak numpuk tombol Mau
+    btn.style.position = 'fixed';
+    btn.style.left = (Math.random() * 60 + 10) + 'vw';
+    btn.style.top = (Math.random() * 60 + 20) + 'vh';
+    btn.style.zIndex = 99;
+    const teks = [
+      'Ehh gabisa kabur! 😜',
+      'Yahh Gak-nya lari mulu!',
+      'Cyla, jawab Mau aja pliss 🥺',
+      'Udah lah, pencet Mauuu! 💖'
+    ];
+    document.getElementById('judul').innerText = teks[Math.min(kaburKe, teks.length-1)];
   }
+
   function diterima() {
     document.body.innerHTML = `
-      <div style="text-align:center; font-family:sans-serif; padding:20px;">
-        <h1 style="color:#ff4d6d; font-size:32px;">YEEEYY!! 🥳❤️</h1>
-        <img src="https://media.tenor.com/gUiu1a0ghdQAAAAi/bear-kiss.gif" style="width:200px; border-radius:20px;">
-        <p style="font-size:18px; line-height:1.6;">Makasih ya Cyla udah mau jadi pacar aku.<br>Aku janji bakal jagain kamu, gak bakal bikin kamu sedih.<br><br>Klik tombol di bawah biar aku tau jawaban kamu ya! 👇</p>
+      <div style="text-align:center; font-family:sans-serif; padding:20px; background:linear-gradient(180deg,#ff8fab,#ffe5ec); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <h1 style="color:#ff4d6d; font-size:34px;">YEEEYY!! 🥳❤️</h1>
+        <img src="https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png" style="width:180px; border-radius:50%; border:4px solid #ff4d6d; margin:15px 0;">
+        <p style="font-size:17px; line-height:1.6; color:#444;">Makasih ya Cyla udah mau jadi pacar aku.<br>Aku janji bakal jagain kamu.<br><br>Klik tombol di bawah biar aku tau jawaban kamu ya! 👇</p>
         <a href="https://api.whatsapp.com/send?phone=6281953612889&text=Cyla%20mau%20jadi%20pacar%20kamu%20❤️%20Jangan%20tinggalin%20aku%20ya" target="_blank"
-           style="display:inline-block; background:#25D366; color:white; padding:14px 25px; border-radius:50px; text-decoration:none; font-weight:bold;">
+           style="display:inline-block; background:#25D366; color:white; padding:15px 28px; border-radius:50px; text-decoration:none; font-weight:bold; font-size:16px; margin-top:10px;">
            Kasih Tau Aku 💬
         </a>
-        <p style="font-size:13px; color:#888; margin-top:15px;">Kalau tombol di atas gak kebuka,<br>chat aku aja langsung yaa, bilang "Aku Mauu" 😘</p>
       </div>`;
   }
 </script>
 </body>
-</html>
+  </html>
