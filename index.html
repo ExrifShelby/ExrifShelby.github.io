@@ -9,15 +9,11 @@
   body {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(180deg, #ff8fab, #ffc2d1, #ffe5ec);
-    font-family: 'Segoe UI', sans-serif; padding: 20px; overflow: hidden;
+    font-family: 'Segoe UI', sans-serif; padding: 20px;
   }
-  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .hearts span { position: absolute; bottom: -20px; font-size: 20px; animation: naik 5s linear infinite; opacity: .7; }
-  @keyframes naik { to { transform: translateY(-110vh) rotate(30deg); opacity: 0; } }
-
   .card {
-    position: relative; z-index: 1; background: white; width: 100%; max-width: 360px;
-    padding: 22px 22px 26px; border-radius: 28px; text-align: center;
+    background: white; width: 100%; max-width: 360px;
+    padding: 24px 22px 26px; border-radius: 28px; text-align: center;
     box-shadow: 0 20px 50px rgba(255, 77, 109, .35);
   }
   .foto {
@@ -33,71 +29,81 @@
     font-size: 16px; font-weight: 800; cursor: pointer;
   }
   #yes { background: #ff4d6d; color: white; box-shadow: 0 8px 20px rgba(255,77,109,.4); }
-  #no { background: #f1f1f1; color: #333; position: relative; }
+  #no { background: #f1f1f1; color: #333; }
   .kecil { font-size: 11px; color: #aaa; margin-top: 14px; }
 </style>
 </head>
 <body>
-  <div class="hearts" id="hearts"></div>
+
+<!-- LAGU DISIAPIN DARI AWAL, TINGGAL DIPUTER OTOMATIS -->
+<audio id="laguHappy" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2023/09/18/audio_1c1e2b8e1e.mp3" type="audio/mpeg">
+</audio>
+<audio id="laguGalau" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_123456789.mp3" type="audio/mpeg">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg">
+</audio>
 
   <div class="card">
-    <!-- GUE GANTI GAMBAR JADI YANG PASTI MUNCUL -->
-    <img class="foto" src="https://i.pinimg.com/736x/8f/3a/0c/8f3a0c1e0e0a0e0a0e0a0e0a0e0a0e0a.jpg" onerror="this.src='https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png'" alt="Cyla ❤️">
-    
-    <h1 id="judul">Cyla, mau gak jadi pacar aku? 🥺❤️</h1>
+    <img class="foto" src="https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png" alt="Cyla ❤️">
+    <h1>Cyla, mau gak jadi pacar aku? 🥺❤️</h1>
     <p class="kata">Hai Cyla...<br><br>
     Aku udah lama pendem ini. Tiap chat sama kamu, aku seneng banget. Kamu tuh beda, bikin hari aku jadi lebih seru.<br><br>
-    Aku gak mau cuma jadi temen chat kamu doang. Aku mau jadi orang yang selalu ada buat kamu. Mau ya jadi pacar aku?</p>
-
+    Aku gak mau cuma jadi temen chat kamu doang. Aku mau jadi orang yang selalu ada buat kamu. Tapi apapun jawaban kamu, aku bakal hargain kok.<br><br>
+    Mau ya jadi pacar aku?</p>
+    <p style="font-size:12px; color:#ff4d6d; margin-bottom:12px;">🎧 Aktifin suara HP kamu ya, ada lagu buat kamu...</p>
     <div class="btns">
       <button id="yes" onclick="diterima()">Mauuu! 💖</button>
-      <button id="no" onmouseover="kabur()" onclick="kabur()">Gak 🙄</button>
+      <button id="no" onclick="ditolak()">Maaf, Gak dulu 🙏</button>
     </div>
-    <div class="kecil">dibuat dengan ❤️ sama seseorang yang sayang Cyla</div>
+    <div class="kecil">Jawab yang jujur aja ya, gak usah takut. Aku gak bakal marah kok.</div>
   </div>
 
 <script>
-  // Hati beterbangan
-  const hearts = document.getElementById('hearts');
-  for(let i=0;i<15;i++){
-    let s = document.createElement('span');
-    s.innerText = ['❤️','💖','💕','✨'][Math.floor(Math.random()*4)];
-    s.style.left = Math.random()*100 + 'vw';
-    s.style.animationDelay = (Math.random()*5) + 's';
-    s.style.fontSize = (14 + Math.random()*18) + 'px';
-    hearts.appendChild(s);
-  }
-
-  let kaburKe = 0;
-  function kabur() {
-    const btn = document.getElementById('no');
-    kaburKe++;
-    // Biar tombol Gak pindah-pindah tapi gak numpuk tombol Mau
-    btn.style.position = 'fixed';
-    btn.style.left = (Math.random() * 60 + 10) + 'vw';
-    btn.style.top = (Math.random() * 60 + 20) + 'vh';
-    btn.style.zIndex = 99;
-    const teks = [
-      'Ehh gabisa kabur! 😜',
-      'Yahh Gak-nya lari mulu!',
-      'Cyla, jawab Mau aja pliss 🥺',
-      'Udah lah, pencet Mauuu! 💖'
-    ];
-    document.getElementById('judul').innerText = teks[Math.min(kaburKe, teks.length-1)];
-  }
+  // Coba puter lagu happy pelan-pelan dari awal, kalau diblokir nanti keputer pas dia klik
+  window.addEventListener('load', () => {
+    let a = document.getElementById('laguHappy');
+    a.volume = 0.4;
+    a.play().catch(()=>{});
+  });
 
   function diterima() {
+    document.getElementById('laguHappy').play();
+    document.getElementById('laguGalau').pause();
     document.body.innerHTML = `
       <div style="text-align:center; font-family:sans-serif; padding:20px; background:linear-gradient(180deg,#ff8fab,#ffe5ec); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
         <h1 style="color:#ff4d6d; font-size:34px;">YEEEYY!! 🥳❤️</h1>
         <img src="https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png" style="width:180px; border-radius:50%; border:4px solid #ff4d6d; margin:15px 0;">
-        <p style="font-size:17px; line-height:1.6; color:#444;">Makasih ya Cyla udah mau jadi pacar aku.<br>Aku janji bakal jagain kamu.<br><br>Klik tombol di bawah biar aku tau jawaban kamu ya! 👇</p>
+        <p style="font-size:17px; line-height:1.6; color:#444;">Makasih ya Cyla udah mau jadi pacar aku.<br>Aku janji bakal jagain kamu.<br><br>🎵 Lagunya udah keputar otomatis kan? Ini lagu buat kita!</p>
         <a href="https://api.whatsapp.com/send?phone=6281953612889&text=Cyla%20mau%20jadi%20pacar%20kamu%20❤️%20Jangan%20tinggalin%20aku%20ya" target="_blank"
            style="display:inline-block; background:#25D366; color:white; padding:15px 28px; border-radius:50px; text-decoration:none; font-weight:bold; font-size:16px; margin-top:10px;">
            Kasih Tau Aku 💬
         </a>
+        <audio autoplay loop><source src="https://cdn.pixabay.com/download/audio/2023/09/18/audio_1c1e2b8e1e.mp3" type="audio/mpeg"></audio>
+      </div>`;
+  }
+
+  function ditolak() {
+    document.body.innerHTML = `
+      <div style="text-align:center; font-family:sans-serif; padding:24px; background:#1a1a2e; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <div style="background:white; padding:28px 22px; border-radius:28px; max-width:360px; width:100%; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+          <div style="font-size:50px;">🌧️💔</div>
+          <h1 style="color:#333; font-size:22px; margin:12px 0;">Gapapa kok, Cyla...</h1>
+          <p style="font-size:15px; line-height:1.7; color:#666;">
+            Makasih ya udah jujur bilang,<br>
+            <b>"Maaf aku nolak kamu ya"</b><br><br>
+            Aku ngerti kok, dan aku gak bakal maksa kamu. Aku tetep seneng bisa kenal kamu. Kita tetep temenan aja ya, gak usah jadi canggung.<br><br>
+            Kamu tetep orang yang baik di mata aku. Semoga kamu ketemu yang terbaik ya.
+          </p>
+          <p style="font-size:13px; color:#ff4d6d; margin-top:14px;">🎵 Lagu galau lagi muter otomatis...</p>
+          <a href="https://api.whatsapp.com/send?phone=6281953612889&text=Maaf%20aku%20nolak%20kamu%20ya%2C%20tapi%20kita%20tetep%20temenan%20ya" target="_blank"
+             style="display:block; background:#25D366; color:white; padding:14px 24px; border-radius:50px; text-decoration:none; font-weight:bold; font-size:15px; margin-top:12px;">
+             Kasih Tau Aku 💬
+          </a>
+        </div>
+        <audio autoplay loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg"></audio>
       </div>`;
   }
 </script>
 </body>
-  </html>
+</html>
