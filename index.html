@@ -1,308 +1,53 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PAPUA ROLEPLAY - Kaya WA - Server 151.246.170.110:7043</title>
+<title>Buat Cyla ❤️</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, sans-serif; }
-body { background:#0b141a; color:#e9edef; min-height:100vh; }
-a { color:inherit; text-decoration:none; }
-/* WA HEADER */
-.wa-top { background:#0b141a; padding:12px 16px 8px; position:sticky; top:0; z-index:20; }
-.wa-top h1 { font-size:24px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
-.wa-top h1 span { font-size:20px; }
-.search { background:#202c33; border-radius:999px; padding:10px 14px; margin:10px 0 8px; display:flex; gap:10px; align-items:center; color:#8696a0; font-size:14px; }
-.search input { flex:1; background:none; border:none; outline:none; color:#fff; font-size:14px; }
-.tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
-.tab { background:#202c33; color:#aebac1; border:none; padding:7px 14px; border-radius:999px; font-size:13px; white-space:nowrap; cursor:pointer; }
-.tab.active { background:#00a884; color:#000; font-weight:700; }
-/* CHAT LIST - MIRIP WA */
-.chatlist { padding:4px 0 100px; }
-.chat-item { display:flex; gap:12px; padding:12px 16px; cursor:pointer; border-bottom:1px solid #1f2c34; align-items:center; }
-.chat-item:active { background:#202c33; }
-.ava { width:52px; height:52px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; color:#000; }
-.ava-papua { background:#ff8c00; }
-.ava-green { background:#00a884; }
-.ava-blue { background:#53bdeb; }
-.ava-purple { background:#a855f7; }
-.chat-main { flex:1; min-width:0; }
-.chat-main b { font-size:16px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.chat-main p { font-size:13px; color:#8696a0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
-.chat-meta { text-align:right; flex-shrink:0; }
-.chat-meta span { font-size:12px; color:#00a884; display:block; }
-.badge-unread { background:#00a884; color:#000; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; display:inline-block; margin-top:4px; }
-.admin-tag { background:#ff8c00; color:#000; font-size:10px; padding:2px 6px; border-radius:999px; font-weight:800; margin-left:6px; }
-/* CARDS */
-.card { background:#111b21; border-radius:14px; padding:14px; margin:12px 16px; border:1px solid #222d34; }
-.card h2 { font-size:17px; margin-bottom:6px; }
-.card p { font-size:13px; color:#aebac1; line-height:1.5; }
-.ip-box { background:#000; border:1.5px dashed #ff8c00; border-radius:12px; padding:12px; text-align:center; font-weight:800; margin:10px 0; }
-.btn { display:block; width:100%; border:none; border-radius:12px; padding:13px; font-weight:800; cursor:pointer; text-align:center; margin-top:10px; font-size:14px; }
-.btn-orange { background:#ff8c00; color:#000; }
-.btn-green { background:#00a884; color:#000; }
-.btn-dark { background:#202c33; color:#fff; }
-.btn-red { background:#ea0038; color:#fff; }
-.input { width:100%; background:#202c33; border:none; color:#fff; padding:13px; border-radius:12px; margin-top:10px; font-size:14px; outline:none; }
-/* CHAT ROOM - WA STYLE */
-#chatRoom { position:fixed; inset:0; background:#0b141a; z-index:50; display:none; flex-direction:column; }
-.room-head { background:#202c33; padding:10px 12px; display:flex; gap:10px; align-items:center; }
-.room-head .ava { width:40px; height:40px; font-size:16px; }
-.room-body { flex:1; overflow-y:auto; padding:12px 10px 12px; background:#0b141a; background-image:radial-gradient(#1f2c34 1px, transparent 1px); background-size:20px 20px; }
-.msg { max-width:82%; padding:8px 10px; border-radius:12px; margin-bottom:10px; font-size:14px; line-height:1.4; color:#111; position:relative; box-shadow:0 1px 2px rgba(0,0,0,.3); }
-.msg.mine { background:#dcf8c6; margin-left:auto; border-bottom-right-radius:2px; }
-.msg.other { background:#fff; margin-right:auto; border-bottom-left-radius:2px; }
-.msg .m-name { font-size:11px; font-weight:800; color:#ff8c00; }
-.msg .m-time { font-size:10px; color:#888; text-align:right; margin-top:4px; }
-.msg .m-actions { display:flex; gap:6px; margin-top:6px; }
-.mini-btn { font-size:11px; padding:5px 8px; border-radius:999px; border:none; cursor:pointer; font-weight:700; }
-.mini-red { background:#ea0038; color:#fff; }
-.mini-dark { background:#222; color:#fff; }
-.link-warn { background:#fff3cd; color:#000; font-size:11px; padding:6px 8px; border-radius:8px; margin-top:6px; font-weight:700; }
-.room-input { background:#202c33; padding:10px; display:flex; gap:8px; align-items:center; }
-.room-input input { flex:1; background:#2a3942; border:none; color:#fff; padding:12px 14px; border-radius:999px; outline:none; font-size:14px; }
-.send-btn { width:48px; height:48px; border-radius:50%; background:#00a884; border:none; font-size:20px; cursor:pointer; flex-shrink:0; }
-/* LOGIN */
-#loginScreen { position:fixed; inset:0; background:#0b141a; z-index:100; overflow-y:auto; padding:20px 16px 40px; }
-.login-logo { width:80px; height:80px; border-radius:50%; background:#ff8c00; color:#000; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:900; margin:20px auto 12px; }
-.otp-box { display:flex; gap:8px; margin-top:10px; justify-content:center; }
-.otp-box input { width:44px; height:52px; text-align:center; font-size:22px; font-weight:900; background:#202c33; border:none; color:#fff; border-radius:10px; }
-.otp-info { background:#fff3cd; color:#000; padding:12px; border-radius:10px; margin-top:12px; font-size:13px; line-height:1.5; font-weight:600; display:none; }
-.banned-box { background:#ea0038; color:#fff; padding:14px; border-radius:12px; margin-top:12px; display:none; font-weight:700; text-align:center; }
-.toast { position:fixed; left:50%; bottom:100px; transform:translateX(-50%); background:#fff; color:#000; padding:10px 16px; border-radius:999px; font-weight:800; font-size:13px; display:none; z-index:90; max-width:90%; text-align:center; }
-.bottom { position:fixed; left:0; right:0; bottom:0; background:#0b141a; border-top:1px solid #222d34; display:flex; z-index:30; }
-.bottom button { flex:1; background:none; border:none; color:#8696a0; padding:10px 0 8px; font-size:11px; cursor:pointer; }
-.bottom button.active { color:#00a884; }
-.bottom button span { display:block; font-size:20px; }
-.fab { position:fixed; right:16px; bottom:84px; width:56px; height:56px; border-radius:50%; background:#00a884; border:none; font-size:24px; cursor:pointer; z-index:25; }
-.page { display:none; padding-bottom:100px; }
-.page.active { display:block; }
-.ban-item { display:flex; gap:10px; align-items:center; background:#202c33; padding:10px; border-radius:10px; margin-bottom:8px; font-size:13px; }
-.switch { display:flex; justify-content:space-between; align-items:center; background:#202c33; padding:12px; border-radius:10px; margin-top:10px; font-size:13px; font-weight:700; }
+  body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ff9a9e,#fecfef,#ffdde1); font-family:'Segoe UI',sans-serif; overflow:hidden; text-align:center; }
+  .card { background:white; padding:30px 25px; border-radius:25px; box-shadow:0 15px 40px rgba(0,0,0,0.15); max-width:350px; width:90%; }
+  .card img { width:150px; border-radius:20px; }
+  h1 { font-size:22px; color:#ff4d6d; margin:15px 0 5px; }
+  p { color:#666; font-size:14px; line-height:1.6; margin-bottom:25px; }
+  .btns { position:relative; height:120px; }
+  button { padding:12px 28px; border:none; border-radius:50px; font-size:16px; font-weight:bold; cursor:pointer; }
+  #yes { background:#ff4d6d; color:white; box-shadow:0 5px 15px rgba(255,77,109,0.4); }
+  #no { background:#eee; color:#333; position:absolute; left:55%; top:0; transition:0.2s; }
 </style>
 </head>
 <body>
-
-<!-- LOGIN -->
-<div id="loginScreen">
-  <div class="login-logo">P</div>
-  <h2 style="text-align:center; font-size:22px;">PAPUA ROLEPLAY</h2>
-  <p style="text-align:center; color:#8696a0; font-size:13px;">Server: 151.246.170.110:7043 &bull; Admin: Exrif<br>Kaya WA - Wajib No HP + Kode OTP</p>
   <div class="card">
-    <span style="background:#ff8c00; color:#000; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:800;">LOGIN - NO HP + OTP</span>
-    <h2 style="margin-top:10px;">Masuk Pake No HP</h2>
-    <p>Isi Nama RP + No HP. Kode OTP dikirim via WA (gratis).</p>
-    <input class="input" id="loginNama" placeholder="Nama RP lo, contoh: Exrif" />
-    <input class="input" id="loginPhone" placeholder="No HP, contoh: 081953612889" inputmode="numeric" />
-    <button class="btn btn-orange" onclick="kirimOTP()">📲 KIRIM KODE OTP VIA WA</button>
-    <div id="otpInfo" class="otp-info"></div>
-    <div id="bannedBox" class="banned-box">⛔ No HP lo di-BAN oleh Admin Exrif di APK PAPUA ROLEPLAY. Hubungi Admin 0819-5361-2889 untuk buka BAN.</div>
-    <p style="margin-top:12px; font-size:12px; color:#aaa;">Kode OTP 6 Digit (cek WA lo)</p>
-    <div class="otp-box">
-      <input maxlength="1" id="otp0" inputmode="numeric" oninput="pindahOTP(this,1)" />
-      <input maxlength="1" id="otp1" inputmode="numeric" oninput="pindahOTP(this,2)" />
-      <input maxlength="1" id="otp2" inputmode="numeric" oninput="pindahOTP(this,3)" />
-      <input maxlength="1" id="otp3" inputmode="numeric" oninput="pindahOTP(this,4)" />
-      <input maxlength="1" id="otp4" inputmode="numeric" oninput="pindahOTP(this,5)" />
-      <input maxlength="1" id="otp5" inputmode="numeric" />
-    </div>
-    <button class="btn btn-green" onclick="verifOTP()">✅ VERIFIKASI &amp; MASUK</button>
-    <button class="btn btn-dark" onclick="kirimUlang()">🔄 KIRIM ULANG KODE</button>
-    <p style="font-size:11px; color:#8696a0; text-align:center; margin-top:8px;">Kode berlaku 5 menit. Admin Exrif: 0819-5361-2889 otomatis jadi ADMIN.</p>
-    <p id="loginDemo" style="font-size:12px; color:#ffcc00; text-align:center; margin-top:6px;"></p>
-  </div>
-</div>
-
-<!-- WA LIKE - MAIN -->
-<div id="mainApp">
-  <div class="wa-top" id="waTop">
-    <h1>PAPUA ROLEPLAY <span>📷 ⋮</span></h1>
-    <div class="search">🔍 <input id="searchInput" placeholder="Cari chat / player PAPUA..." oninput="filterChats()" /></div>
-    <div class="tabs">
-      <button class="tab active" onclick="setTab(this,'all')">Semua</button>
-      <button class="tab" onclick="setTab(this,'unread')">Belum dibaca</button>
-      <button class="tab" onclick="setTab(this,'fav')">Favorit</button>
-      <button class="tab" onclick="setTab(this,'grup')">Grup</button>
-      <button class="tab" onclick="showPage('admin')">🛡️ Admin</button>
+    <img src="https://media.tenor.com/1sOjM9u5x0kAAAAi/bubu-dudu-bubu-bear.gif">
+    <h1 id="judul">Cyla, mau gak jadi pacar aku? 🥺❤️</h1>
+    <p id="sub">Hai Cyla...<br><br>
+    Aku udah lama pendem ini. Tiap chat sama kamu, aku seneng banget. Kamu tuh beda, bikin hari aku jadi lebih seru.<br><br>
+    Aku gak mau cuma jadi temen chat kamu doang. Aku mau jadi orang yang selalu ada buat kamu. Mau ya jadi pacar aku?</p>
+    <div class="btns">
+      <button id="yes" onclick="diterima()">Mauuu! 💖</button>
+      <button id="no" onmouseover="kabur()" onclick="kabur()">Gak 🙄</button>
     </div>
   </div>
-
-  <!-- PAGE CHAT LIST -->
-  <div id="page-chatlist" class="page active">
-    <div class="chatlist" id="chatList">
-      <div class="chat-item" data-name="PAPUA ROLEPLAY | ONE TOP" onclick="openRoom('PAPUA ROLEPLAY | ONE TOP','P','#ff8c00','Grup • Admin: Exrif • Server 151.246.170.110:7043')">
-        <div class="ava ava-papua">PR</div>
-        <div class="chat-main"><b>PAPUA ROLEPLAY | ONE TOP <span class="admin-tag">GRUP</span></b><p>~ Exrif: Gas RP malam ini di kota! 🔥</p></div>
-        <div class="chat-meta"><span>09.40</span><span class="badge-unread">3</span></div>
-      </div>
-      <div class="chat-item" data-name="FNG P-RP - PAPUA ROLEPLAY" onclick="openRoom('FNG P-RP - PAPUA ROLEPLAY','F','#53bdeb','Grup • Server PAPUA')">
-        <div class="ava ava-blue">F</div>
-        <div class="chat-main"><b>FNG P-RP - PAPUA ROLEPLAY</b><p>Pengumuman 📣 ~ abcde bereaksi...</p></div>
-        <div class="chat-meta"><span>09.36</span></div>
-      </div>
-      <div class="chat-item" data-name="TOP-UP & DONATE" onclick="openRoom('TOP-UP & DONATE','💰','#00a884','Admin Exrif • Donate PAPUA')">
-        <div class="ava ava-green">💰</div>
-        <div class="chat-main"><b>💰 | TOP-UP &amp; DONATE <span class="admin-tag">ADMIN</span></b><p>Anda sekarang admin • Bronze 25K, Silver 50K...</p></div>
-        <div class="chat-meta"><span>07.26</span></div>
-      </div>
-      <div class="chat-item" data-name="Exrif Shelby" onclick="openRoom('Exrif Shelby','E','#a855f7','Admin PAPUA • Online')">
-        <div class="ava ava-purple">E</div>
-        <div class="chat-main"><b>Exrif Shelby 👑</b><p>Pengumuman 📣 Server PAPUA update...</p></div>
-        <div class="chat-meta"><span>06.47</span></div>
-      </div>
-      <div class="chat-item" data-name="Pengumuman PAPUA" onclick="openRoom('Pengumuman PAPUA','📢','#ff8c00','Broadcast • Hanya Admin')">
-        <div class="ava ava-papua">📢</div>
-        <div class="chat-main"><b>Pengumuman PAPUA</b><p>Event Weekend PRP - Balap + hadiah di kota!</p></div>
-        <div class="chat-meta"><span>06.39</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>ℹ️ Server PAPUA - Nyambung Semua</h2>
-      <p>IP: 151.246.170.110:7043<br>Mode: Roleplay • Version: 0.3.7<br>Admin: Exrif - 0819-5361-2889<br>Semua chat di atas nyambung ke server PAPUA ini. Bukan WA asli, tapi tampilan &amp; cara pakai na persis kaya WA di screenshot lo.</p>
-      <div class="ip-box">151.246.170.110:7043</div>
-      <button class="btn btn-orange" onclick="copyIP()">SALIN IP SERVER PAPUA</button>
-    </div>
-    <p style="text-align:center; font-size:11px; color:#8696a0; padding:10px;">🔒 Pesan pribadi Anda terenkripsi secara end-to-end di Grup PAPUA</p>
-  </div>
-
-  <!-- PAGE HOME / JOIN / DONATE / BANTUAN / ADMIN -->
-  <div id="page-home" class="page">
-    <div class="card"><h2>🏠 Home - PAPUA ROLEPLAY</h2><p>Server Roleplay Indonesia. IP asli server lo, admin Exrif.</p><div class="ip-box">151.246.170.110:7043</div><button class="btn btn-orange" onclick="copyIP()">SALIN IP</button><button class="btn btn-dark" onclick="showPage('chatlist')">💬 BUKA CHAT KAYA WA</button></div>
-    <div class="card"><h2>📢 Pengumuman - Admin Exrif</h2><p>Event Weekend PRP, Update Server, Maintenance - tunggu 5 menit lalu join lagi.</p></div>
-  </div>
-  <div id="page-join" class="page">
-    <div class="card"><h2>🎮 Cara Join Server PAPUA</h2><p>1. Install GTA SA + SAMP 0.3.7<br>2. Salin IP: <b>151.246.170.110:7043</b><br>3. SAMP &gt; Add Server &gt; Paste &gt; Join<br>4. Ikutin rules Admin Exrif.</p><button class="btn btn-orange" onclick="copyIP()">SALIN IP SERVER</button></div>
-  </div>
-  <div id="page-donate" class="page">
-    <div class="card"><h2>👑 Donate PAPUA - Admin Exrif</h2><p>Semua donate masuk ke server PAPUA ini.</p></div>
-    <div class="card"><h2>🥉 Bronze - 25K</h2><button class="btn btn-orange" onclick="donate('Bronze','25K')">PILIH BRONZE - WA ADMIN</button></div>
-    <div class="card"><h2>🥈 Silver - 50K</h2><button class="btn btn-orange" onclick="donate('Silver','50K')">PILIH SILVER - WA ADMIN</button></div>
-    <div class="card"><h2>🥇 Gold - 100K</h2><button class="btn btn-orange" onclick="donate('Gold','100K')">PILIH GOLD - WA ADMIN</button></div>
-    <div class="card"><h2>💎 Diamond - 200K</h2><button class="btn btn-orange" onclick="donate('Diamond','200K')">PILIH DIAMOND - WA ADMIN</button></div>
-  </div>
-  <div id="page-bantuan" class="page">
-    <div class="card"><h2>❓ Bantuan - PAPUA</h2><p><b>Login OTP:</b> Isi Nama + No HP, KIRIM KODE via WA, masukin 6 digit.<br><b>Grup:</b> Chat kaya WA, di halaman Chat.<br><b>Ban:</b> Admin Exrif bisa BAN No HP yang share link.<br><b>Server:</b> 151.246.170.110:7043</p><a class="btn btn-green" href="https://wa.me/6281953612889?text=Halo%20Admin%20Exrif%20PAPUA" target="_blank">CHAT ADMIN EXRIF VIA WA</a></div>
-  </div>
-
-  <!-- ADMIN PANEL -->
-  <div id="page-admin" class="page">
-    <div class="card">
-      <h2>🛡️ Panel Admin - Exrif</h2>
-      <p id="adminCheck">Hanya Admin Exrif (0819-5361-2889) yang bisa buka ini.</p>
-      <div id="adminContent" style="display:none;">
-        <div class="switch"><span>🚫 Auto-BAN yang Share Link</span><span><input type="checkbox" id="autoBanToggle" onchange="toggleAutoBan()" checked /> ON</span></div>
-        <p style="font-size:12px; margin-top:8px;">Kalo ON: Siapapun yang kirim link (http, .com, discord.gg, t.me) langsung ke-BAN No HP na otomatis, chat na dihapus.</p>
-        <h2 style="margin-top:14px;">BAN No HP Manual</h2>
-        <input class="input" id="banPhoneInput" placeholder="No HP yang mau di-BAN, contoh: 08123456789" inputmode="numeric" />
-        <input class="input" id="banAlasanInput" placeholder="Alasan BAN, contoh: Share link" />
-        <button class="btn btn-red" onclick="banNumberManual()">⛔ BAN NO HP INI</button>
-        <h2 style="margin-top:14px;">Daftar No HP yang di-BAN</h2>
-        <div id="bannedList"></div>
-        <button class="btn btn-dark" onclick="refreshBanned()">🔄 REFRESH DAFTAR BAN</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2>👤 Profil Saya</h2>
-      <p id="myProfilText">-</p>
-      <button class="btn btn-dark" onclick="logout()">Keluar - Login Lagi Pake No HP</button>
-    </div>
-  </div>
-
-</div>
-
-<!-- CHAT ROOM WA -->
-<div id="chatRoom">
-  <div class="room-head">
-    <button onclick="closeRoom()" style="background:none; border:none; color:#fff; font-size:22px; cursor:pointer;">←</button>
-    <div class="ava" id="roomAva">P</div>
-    <div style="flex:1;">
-      <b id="roomName">Grup PAPUA</b>
-      <p id="roomSub" style="font-size:12px; color:#8696a0;">Online • Server PAPUA</p>
-    </div>
-    <button onclick="adminRoomAction()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">⋮</button>
-  </div>
-  <div class="room-body" id="chatBox"></div>
-  <div class="room-input">
-    <span style="font-size:20px;">😊</span>
-    <span style="font-size:20px;">📎</span>
-    <input id="chatInput" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter') sendChat()" />
-    <button class="send-btn" onclick="sendChat()">➤</button>
-  </div>
-</div>
-
-<button class="fab" onclick="showPage('chatlist')">💬</button>
-
-<div id="toast" class="toast"></div>
-
-<div class="bottom">
-  <button id="nav-chatlist" class="active" onclick="showPage('chatlist')"><span>💬</span>Chat</button>
-  <button id="nav-home" onclick="showPage('home')"><span>🏠</span>Home</button>
-  <button id="nav-join" onclick="showPage('join')"><span>🎮</span>Join</button>
-  <button id="nav-donate" onclick="showPage('donate')"><span>👑</span>Donate</button>
-  <button id="nav-bantuan" onclick="showPage('bantuan')"><span>📋</span>Bantuan</button>
-  <button id="nav-admin" onclick="showPage('admin')"><span>🛡️</span>Admin</button>
-</div>
-
 <script>
-var SERVER_IP = '151.246.170.110:7043';
-var SERVER_TOPIC = 'papua-roleplay-prp-151246170110';
-var BANNED_TOPIC = 'papua-banned-151246170110';
-var myName = localStorage.getItem('papua_nama') || '';
-var myPhone = localStorage.getItem('papua_phone') || '';
-var myAvatar = localStorage.getItem('papua_avatar') || '😎';
-var otpCode = '';
-var currentRoom = 'PAPUA ROLEPLAY | ONE TOP';
-var autoBanLink = localStorage.getItem('papua_autoban') !== '0';
-
-function isAdminName(n) {
-  if (!n) return false;
-  var low = n.toLowerCase().trim();
-  return low === 'exrif' || low === 'exrifshelby' || low === 'admin' || low === 'papua' || low === 'exrif shelby';
-}
-function isAdminPhone(p) {
-  if (!p) return false;
-  var clean = p.replace(/[^0-9]/g, '');
-  return clean === '081953612889' || clean === '6281953612889' || clean === '81953612889';
-}
-function isAdmin() { return isAdminName(myName) || isAdminPhone(myPhone); }
-function normalizePhone(p) {
-  var c = (p || '').replace(/[^0-9]/g, '');
-  if (c.startsWith('0')) { c = '62' + c.slice(1); }
-  if (!c.startsWith('62')) { c = '62' + c; }
-  return c;
-}
-function showToast(msg) {
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  setTimeout(function(){ t.style.display = 'none'; }, 2600);
-}
-function showPage(name) {
-  var pages = document.querySelectorAll('.page');
-  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
-  var target = document.getElementById('page-' + name);
-  if (target) { target.classList.add('active'); }
-  var navs = document.querySelectorAll('.bottom button');
-  for (var j = 0; j < navs.length; j++) { navs[j].classList.remove('active'); }
-  var nav = document.getElementById('nav-'
+  function kabur() {
+    const btn = document.getElementById('no');
+    btn.style.left = (Math.random()*200 - 50) + 'px';
+    btn.style.top = (Math.random()*80) + 'px';
+    document.getElementById('judul').innerText = 'Ehh Cyla gabisa kabur, ayo jawab Mau! 😜';
+  }
+  function diterima() {
+    document.body.innerHTML = `
+      <div style="text-align:center; font-family:sans-serif; padding:20px;">
+        <h1 style="color:#ff4d6d; font-size:32px;">YEEEYY!! 🥳❤️</h1>
+        <img src="https://media.tenor.com/gUiu1a0ghdQAAAAi/bear-kiss.gif" style="width:200px; border-radius:20px;">
+        <p style="font-size:18px; line-height:1.6;">Makasih ya Cyla udah mau jadi pacar aku.<br>Aku janji bakal jagain kamu, gak bakal bikin kamu sedih.<br><br>Klik tombol di bawah biar aku tau jawaban kamu ya! 👇</p>
+        <a href="https://api.whatsapp.com/send?phone=6281953612889&text=Cyla%20mau%20jadi%20pacar%20kamu%20❤️%20Jangan%20tinggalin%20aku%20ya" target="_blank"
+           style="display:inline-block; background:#25D366; color:white; padding:14px 25px; border-radius:50px; text-decoration:none; font-weight:bold;">
+           Kasih Tau Aku 💬
+        </a>
+        <p style="font-size:13px; color:#888; margin-top:15px;">Kalau tombol di atas gak kebuka,<br>chat aku aja langsung yaa, bilang "Aku Mauu" 😘</p>
+      </div>`;
+  }
+</script>
+</body>
+</html>
