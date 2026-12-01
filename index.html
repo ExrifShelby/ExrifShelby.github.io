@@ -26,15 +26,15 @@
   @keyframes terbang {
     0% { transform: translateY(0) scale(0.6) rotate(-10deg); opacity: 0; }
     15% { opacity: 1; }
-    100% { transform: translateY(-180px) scale(1.2) rotate(15deg); opacity: 0; }
+    100% { transform: translateY(-140px) scale(1.1) rotate(15deg); opacity: 0; }
   }
   @keyframes kedip {
     0%, 90%, 100% { transform: scale(1); }
     92% { transform: scale(1.08); }
   }
-  .pp-area { position: relative; width: 160px; height: 140px; margin: 0 auto; }
+  .pp-area { position: relative; width: 150px; height: 130px; margin: 0 auto 6px; overflow: visible; }
   .foto-wrap {
-    width: 120px; height: 120px; margin: 0 auto;
+    width: 118px; height: 118px; margin: 6px auto 0;
     background: #fff0f3; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     border: 3px solid #ffd6dd; overflow: hidden;
@@ -42,13 +42,13 @@
     box-shadow: 0 10px 25px rgba(255,77,109,.3);
     position: relative; z-index: 2;
   }
-  .foto { width: 100%; height: 100%; object-fit: cover; }
-  .hati { position: absolute; font-size: 18px; animation: terbang 3s infinite; z-index: 1; pointer-events: none; }
-  .hati:nth-child(1){ left: 5px; bottom: 10px; animation-delay: 0s; }
-  .hati:nth-child(2){ left: 25px; bottom: 0; font-size: 14px; animation-delay: .6s; }
-  .hati:nth-child(3){ right: 5px; bottom: 10px; animation-delay: 1.1s; }
-  .hati:nth-child(4){ right: 25px; bottom: 0; font-size: 22px; animation-delay: 1.6s; }
-  .hati:nth-child(5){ left: 65px; bottom: 5px; font-size: 12px; animation-delay: 2.1s; }
+  .foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hati { position: absolute; font-size: 16px; animation: terbang 3s infinite; z-index: 1; pointer-events: none; }
+  .hati:nth-child(1){ left: 8px; bottom: 8px; animation-delay: 0s; }
+  .hati:nth-child(2){ left: 28px; bottom: 0; font-size: 13px; animation-delay: .6s; }
+  .hati:nth-child(3){ right: 8px; bottom: 8px; animation-delay: 1.1s; }
+  .hati:nth-child(4){ right: 28px; bottom: 0; font-size: 20px; animation-delay: 1.6s; }
+  .hati:nth-child(5){ left: 62px; bottom: 2px; font-size: 11px; animation-delay: 2.1s; }
   .badge {
     display: inline-block; background: #fff0f3; color: #ff4d6d;
     font-size: 11px; font-weight: 600; padding: 6px 12px;
@@ -64,16 +64,9 @@
     margin-bottom: 16px; white-space: pre-line;
   }
   .kata b { color: #333; }
-  .music-hint {
-    font-size: 11.5px; color: #ff4d6d; font-weight: 600;
-    margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
+  .music-hint { font-size: 11.5px; color: #ff4d6d; font-weight: 600; margin-bottom: 14px; }
   .btns { display: flex; flex-direction: column; gap: 10px; }
-  button {
-    width: 100%; padding: 14px; border: none; border-radius: 50px;
-    font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
-    transition: transform .2s;
-  }
+  button { width: 100%; padding: 14px; border: none; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
   button:active { transform: scale(0.96); }
   #yes { background: #ff4d6d; color: white; box-shadow: 0 10px 22px rgba(255,77,109,.35); }
   #no { background: #f6f6f6; color: #555; font-weight: 600; }
@@ -82,8 +75,11 @@
 </head>
 <body>
 
-<audio id="laguHappy" loop preload="auto">
-  <source src="https://cdn.pixabay.com/download/audio/2023/09/18/audio_1c1e2b8e1e.mp3" type="audio/mpeg">
+<audio id="musikMau" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+</audio>
+<audio id="musikGalau" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg">
 </audio>
 
   <div class="card">
@@ -94,7 +90,7 @@
       <span class="hati">❤️</span>
       <span class="hati">💕</span>
       <div class="foto-wrap">
-        <img class="foto" src="pp.jpg" alt="Buat Cyla ❤️">
+        <img class="foto" src="pp.jpg" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png'" alt="Buat Cyla ❤️">
       </div>
     </div>
     <div class="badge">✨ ADA SESUATU BUAT KAMU ✨</div>
@@ -114,6 +110,12 @@ Aku pengen kamu jadi wanita seperti ibu ku. Yang lembut, yang penyayang, yang sa
 Aku juga pengen kamu yang gak gila harta. Aku gak punya harta banyak, Cyla. Aku cuma punya hati yang tulus. Aku pengen kamu yang sayang sama aku apa adanya, bukan karena apa yang aku punya. Yang kalo aku lagi susah, kamu tetep stay, bukan malah pergi. Yang sederhana aja udah bahagia.
 
 Kalo kamu mau jadi kayak gitu buat aku, aku janji bakal jagain kamu seumur hidup aku.
+
+Dan satu lagi yang harus kamu tau, Cyla... Jujur ya, Rifki itu tipe orang yang cemburuan 🥹
+
+Kalo kamu deket sama cowok lain, kalo kamu lama bales chat aku, aku tuh cemburu banget, langsung overthinking. Maaf ya kalo nanti aku keliatan posesif atau banyak nanya. Itu bukan karena aku gak percaya sama kamu, tapi karena aku sayang banget sama kamu dan aku takut kehilangan kamu.
+
+Jadi tolong ya, jangan bikin aku cemburu. Kalo kamu lagi sibuk, bilang aja ke aku, biar aku gak mikir yang aneh-aneh. Aku janji, aku bakal belajar buat gak cemburuan berlebihan, asal kamu juga jangan ninggalin aku.
 
 Makanya aku beraniin diri buat bikin ini. Aku gak mau cuma jadi temen chat kamu doang. Aku mau jadi orang yang selalu ada buat kamu. Yang nemenin kamu pas kamu seneng, yang ngedengerin kamu pas kamu sedih, yang bikin kamu ketawa pas kamu lagi bete.
 
@@ -136,41 +138,75 @@ Aku janji bakal jagain kamu baik-baik.</p>
 
 <script>
   window.addEventListener('load', () => {
-    let a = document.getElementById('laguHappy');
-    a.volume = 0.4;
-    a.play().catch(()=>{});
+    let m = document.getElementById('musikMau');
+    m.volume = 0.5;
+    m.play().catch(()=>{});
   });
+  function stopSemuaMusik(){
+    document.getElementById('musikMau').pause();
+    document.getElementById('musikGalau').pause();
+  }
+  // FUNGSI TANGGAL JADIAN OTOMATIS
+  function tanggalJadian(){
+    let now = new Date();
+    let options = { day: 'numeric', month: 'long', year: 'numeric' };
+    return now.toLocaleDateString('id-ID', options);
+  }
   function diterima() {
-    document.getElementById('laguHappy').play();
+    stopSemuaMusik();
+    let lagu = document.getElementById('musikMau');
+    lagu.currentTime = 0;
+    lagu.volume = 0.7;
+    lagu.play().then(()=>{}).catch(()=>{});
+    let tgl = tanggalJadian();
     document.body.innerHTML = `
       <div style="text-align:center; font-family:'Poppins',sans-serif; padding:20px; background:linear-gradient(180deg,#ff8fab,#ffe5ec); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; position:relative;">
-        <style>@keyframes goyang{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}} @keyframes hujanHati{0%{transform:translateY(-20px) rotate(0deg); opacity:0} 10%{opacity:1} 100%{transform:translateY(110vh) rotate(360deg); opacity:0}}</style>
+        <style>@keyframes goyang{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}} @keyframes hujanHati{0%{transform:translateY(-20px) rotate(0deg); opacity:0} 10%{opacity:1} 100%{transform:translateY(110vh) rotate(360deg); opacity:0}} @keyframes pop{0%{transform:scale(0.8)}100%{transform:scale(1)}}</style>
         <span style="position:absolute; left:10%; top:-20px; font-size:28px; animation:hujanHati 3s infinite;">❤️</span>
         <span style="position:absolute; left:25%; top:-20px; font-size:20px; animation:hujanHati 3.5s .5s infinite;">💖</span>
         <span style="position:absolute; left:50%; top:-20px; font-size:32px; animation:hujanHati 4s 1s infinite;">💗</span>
         <span style="position:absolute; left:75%; top:-20px; font-size:22px; animation:hujanHati 3.2s 1.5s infinite;">💕</span>
         <span style="position:absolute; left:90%; top:-20px; font-size:26px; animation:hujanHati 3.8s .2s infinite;">❤️</span>
-        <div style="background:white; padding:28px 22px; border-radius:30px; max-width:380px; width:100%; box-shadow:0 20px 50px rgba(255,77,109,.25); position:relative; z-index:2;">
+        <div style="background:white; padding:28px 22px; border-radius:30px; max-width:380px; width:100%; box-shadow:0 20px 50px rgba(255,77,109,.25); position:relative; z-index:2; animation:pop .4s ease;">
           <div style="font-size:48px;">🥳❤️</div>
           <h1 style="color:#2b2b2b; font-size:24px; margin:10px 0;">YEEEYY!!</h1>
-          <img src="pp.jpg" style="width:110px; height:110px; object-fit:cover; border-radius:50%; border:3px solid #ffd6dd; margin:8px 0 14px; animation:goyang 1.2s ease-in-out infinite;">
+          <img src="pp.jpg" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png'" style="width:110px; height:110px; object-fit:cover; border-radius:50%; border:3px solid #ffd6dd; margin:8px 0 14px; animation:goyang 1.2s ease-in-out infinite;">
+
+          <!-- TANGGAL JADIAN OTOMATIS - BARU! -->
+          <div style="background:linear-gradient(90deg,#ff4d6d,#ff8fab); color:white; padding:12px 14px; border-radius:16px; margin-bottom:14px;">
+            <div style="font-size:11px; letter-spacing:1px; opacity:.9;">📅 TANGGAL JADIAN KITA</div>
+            <div style="font-size:17px; font-weight:800; margin-top:3px;">${tgl}</div>
+            <div style="font-size:12px; margin-top:2px;">Hari pertama kita jadian ❤️</div>
+          </div>
+
           <p style="font-size:14px; line-height:1.8; color:#555; background:#fff8f9; padding:16px; border-radius:18px; text-align:left;">
             Makasih ya Cyla udah mau jadi pacar aku 🥹❤️<br><br>
             Sumpah aku seneng banget, deg-degan aku langsung hilang pas kamu bilang mau.<br><br>
             Kamu pliss yah <b style="color:#333;">jangan slow respon sama aku</b> 🥹 Aku tuh kalo kamu lama bales, aku jadi overthinking, takut kamu ilfeel sama aku.<br><br>
+            Dan kamu udah tau kan, aku tuh cemburuan orangnya. Jadi tolong ya, jangan deket-deket sama cowok lain, jangan bikin aku cemburu 🥹 Aku janji bakal belajar gak posesif, asal kamu juga jaga perasaan aku.<br><br>
             Mulai hari ini, aku janji bakal jagain kamu, bakal selalu ada buat kamu, gak bakal bikin kamu sedih. Kalo kamu sedih, cerita ke aku ya, jangan dipendem sendiri.<br><br>
             Aku pengen kita jadi pasangan yang sederhana tapi bahagia. Yang gak butuh harta banyak, yang penting saling sayang dan saling jaga, kayak ibu ku sama ayah ku.<br><br>
-            Aku sayang sama kamu, Cyla. Makasih udah percaya sama aku.
+            Aku sayang sama kamu, Cyla. Makasih udah percaya sama aku.<br><br>
+            <b style="color:#ff4d6d;">Inget ya tanggal ini, ${tgl} - hari dimana kamu resmi jadi pacar aku!</b>
           </p>
-          <a href="https://api.whatsapp.com/send?phone=6281953612889&text=Cyla%20mau%20jadi%20pacar%20kamu%20❤️%20Jangan%20slow%20respon%20ya%20🥹" target="_blank"
-             style="display:block; background:#25D366; color:white; padding:15px; border-radius:50px; text-decoration:none; font-weight:700; font-size:15px; margin-top:16px;">
+          <p style="font-size:12px; color:#ff4d6d; font-weight:600; margin-top:12px;">🎵 Lagu happy lagi muter otomatis buat kita 🎵</p>
+          <a href="https://api.whatsapp.com/send?phone=6281953612889&text=Cyla%20mau%20jadi%20pacar%20kamu%20❤️%20Tanggal%20jadian%20kita%20${encodeURIComponent(tgl)}%20Jangan%20slow%20respon%20ya%20🥹" target="_blank"
+             style="display:block; background:#25D366; color:white; padding:15px; border-radius:50px; text-decoration:none; font-weight:700; font-size:15px; margin-top:12px;">
              Kasih Tau Aku 💬
           </a>
+          <p style="font-size:11px; color:#aaa; margin-top:10px;">Screenshot halaman ini ya, biar kita gak lupa tanggal jadian kita!</p>
         </div>
-        <audio autoplay loop><source src="https://cdn.pixabay.com/download/audio/2023/09/18/audio_1c1e2b8e1e.mp3" type="audio/mpeg"></audio>
+        <audio autoplay loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg"></audio>
       </div>`;
+    let a2 = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3');
+    a2.loop = true; a2.volume = 0.7; a2.play().catch(()=>{});
   }
   function ditolak() {
+    stopSemuaMusik();
+    let lagu = document.getElementById('musikGalau');
+    lagu.currentTime = 0;
+    lagu.volume = 0.6;
+    lagu.play().catch(()=>{});
     document.body.innerHTML = `
       <div style="text-align:center; font-family:'Poppins',sans-serif; padding:20px; background:#1a1a2e; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
         <style>@keyframes nangis{0%{transform:translateY(0)}50%{transform:translateY(4px)}100%{transform:translateY(0)}} @keyframes hujan{0%{transform:translateY(-20px); opacity:0} 10%{opacity:1} 100%{transform:translateY(110vh); opacity:0}}</style>
@@ -180,7 +216,7 @@ Aku janji bakal jagain kamu baik-baik.</p>
         <div style="background:white; padding:28px 22px; border-radius:30px; max-width:380px; width:100%; position:relative; z-index:2;">
           <div style="font-size:48px;">🌧️💔</div>
           <h1 style="color:#2b2b2b; font-size:22px; margin:10px 0;">Gapapa kok, Cyla...</h1>
-          <img src="pp.jpg" style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:3px solid #eee; margin:4px 0 12px; opacity:0.8; animation:nangis 2s infinite;">
+          <img src="pp.jpg" onerror="this.onerror=null; this.src='https://cdn.pixabay.com/photo/2020/02/06/09/39/teddy-bear-4823706_640.png'" style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:3px solid #eee; margin:4px 0 12px; opacity:0.8; animation:nangis 2s infinite;">
           <p style="font-size:14px; line-height:1.8; color:#666; background:#f8f9fa; padding:16px; border-radius:18px; text-align:left;">
             Makasih ya udah jujur bilang,<br>
             <b style="color:#333;">"Maaf aku nolak kamu ya"</b><br><br>
@@ -196,7 +232,9 @@ Aku janji bakal jagain kamu baik-baik.</p>
         </div>
         <audio autoplay loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg"></audio>
       </div>`;
+    let a2 = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3');
+    a2.loop = true; a2.volume = 0.6; a2.play().catch(()=>{});
   }
 </script>
 </body>
-   </html>
+</html>
